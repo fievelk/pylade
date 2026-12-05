@@ -1,15 +1,20 @@
-[tool.poetry]
+[project]
 name = "pylade"
 version = "1.1.0"
 description = "PyLaDe - Language Detection tool written in Python."
-authors = ["Pierpaolo Pantone <24alsecondo@gmail.com>"]
+authors = [{ name = "Pierpaolo Pantone", email = "24alsecondo@gmail.com" }]
 readme = "README.md"
-repository = "https://github.com/fievelk/pylade"
 license = "MIT"
+requires-python = ">=3.10,<=3.12"
+dependencies = ["nltk>=3.8.1,<4.0.0"]
 
-[tool.poetry.dependencies]
-python = "^3.9 <=3.12"
-nltk = "^3.8.1"
+[project.urls]
+Repository = "https://github.com/fievelk/pylade"
+
+[project.scripts]
+pylade = "pylade.console_scripts.detect:main"
+pylade_train = "pylade.console_scripts.train:main"
+pylade_eval = "pylade.console_scripts.evaluate:main"
 
 [tool.poetry.group.dev.dependencies]
 tox = "^4.4.7"
@@ -22,10 +27,5 @@ sphinx = "^7.2.4"
 requests = "^2.31"
 
 [build-system]
-requires = ["poetry-core"]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
-
-[tool.poetry.scripts]
-pylade = "pylade.console_scripts.detect:main"
-pylade_train = "pylade.console_scripts.train:main"
-pylade_eval = "pylade.console_scripts.evaluate:main"
