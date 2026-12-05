@@ -11,8 +11,15 @@ import os
 import sys
 from pathlib import Path
 
+if sys.version_info >= (3, 11):
+    import tomllib
+else:
+    import tomli as tomllib
+
+PROJECT_ROOT = Path(__file__).parents[2].resolve()
+
 # Allow Sphinx autodoc to find the right path for pylade
-sys.path.insert(0, str(Path(__file__).parents[2].resolve()))
+sys.path.insert(0, str(PROJECT_ROOT))
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information
@@ -20,7 +27,10 @@ sys.path.insert(0, str(Path(__file__).parents[2].resolve()))
 project = 'PyLaDe'
 copyright = '2023, Pierpaolo Pantone'
 author = 'Pierpaolo Pantone'
-release = '0.3.0'
+
+# Read the version from pyproject.toml so the docs always match the package.
+with open(PROJECT_ROOT / 'pyproject.toml', 'rb') as pyproject:
+    release = tomllib.load(pyproject)['project']['version']
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
