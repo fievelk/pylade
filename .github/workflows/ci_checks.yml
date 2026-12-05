@@ -31,3 +31,26 @@ jobs:
       - name: Run tests
         # Run tox using the version of Python in `PATH`
         run: poetry run tox -e py
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.11"
+
+      - name: Install Poetry
+        uses: snok/install-poetry@v1
+        with:
+          version: 2.5.2
+
+      - name: Install dependencies
+        # autodoc imports pylade, so the main dependencies are needed too.
+        run: poetry install --only main,docs --no-root
+
+      - name: Build docs
+        # -W turns warnings into errors, so broken docs fail the build.
+        working-directory: docs_src
+        run: poetry run make html SPHINXOPTS="-W --keep-going"
