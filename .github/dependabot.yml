@@ -1,0 +1,11 @@
+version: 2
+updates:
+  # The "pip" ecosystem also covers Poetry (pyproject.toml and poetry.lock).
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    ignore:
+      # Major versions can contain breaking changes, so they are upgraded by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
