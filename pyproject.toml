@@ -6,7 +6,7 @@ authors = [{ name = "Pierpaolo Pantone", email = "24alsecondo@gmail.com" }]
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10,<=3.12"
-dependencies = ["nltk>=3.8.1,<4.0.0"]
+dependencies = ["nltk>=3.10.4,<4.0.0"]
 
 [project.urls]
 Repository = "https://github.com/fievelk/pylade"
