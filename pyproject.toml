@@ -5,7 +5,7 @@ description = "PyLaDe - Language Detection tool written in Python."
 authors = [{ name = "Pierpaolo Pantone", email = "24alsecondo@gmail.com" }]
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10,<=3.12"
+requires-python = ">=3.11,<3.15"
 dependencies = ["nltk>=3.10.4,<4.0.0"]
 
 [project.urls]
@@ -25,8 +25,6 @@ sphinx = "^7.4.7"
 # See: https://github.com/advisories/GHSA-j8r2-6x86-q33q
 # See: https://nvd.nist.gov/vuln/detail/CVE-2023-32681
 requests = "^2.34"
-# Lets the docs config read pyproject.toml on Python 3.10, which has no tomllib.
-tomli = { version = "^2.0.1", python = "<3.11" }
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
