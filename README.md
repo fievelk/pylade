@@ -99,7 +99,7 @@ To run tests, just run `tox` from the package root folder.
 
 ### Generating documentation with Sphinx
 
-PyLaDe's documentation is generated using Sphinx. If you want to update the docs, you can install the necessary dependencies with Poetry:
+PyLaDe's documentation is generated using Sphinx. If you want to update the docs, you can install the necessary dependencies with Poetry. Building the docs requires Python 3.13 or later; on older versions Poetry skips Sphinx.
 ```console
 $ poetry install --with docs
 ```
