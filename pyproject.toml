@@ -20,7 +20,8 @@ pylade_eval = "pylade.console_scripts.evaluate:main"
 tox = "^4.65.0"
 
 [tool.poetry.group.docs.dependencies]
-sphinx = "^7.4.7"
+# Sphinx 9.2 is the first release that allows docutils 0.23 (security fixes), and it needs Python 3.13.
+sphinx = { version = "^9.2", python = ">=3.13" }
 # Override requests (subdependency of sphinx) to fix vulnerability issue:
 # See: https://github.com/advisories/GHSA-j8r2-6x86-q33q
 # See: https://nvd.nist.gov/vuln/detail/CVE-2023-32681
